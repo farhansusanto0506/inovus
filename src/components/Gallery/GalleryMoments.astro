@@ -196,6 +196,11 @@ const samples = [
       grid-template-columns: 1fr;
       gap: 24px;
     }
+
+    /* sticky only works beside the photos; stacked above them it slides over the images */
+    .moment-info {
+      position: static;
+    }
   }
 
   @media (max-width: 640px) {
