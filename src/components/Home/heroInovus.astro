@@ -410,4 +410,59 @@ const drift = (index: number) => {
   .hero-motto-cell {
     transform: translateY(calc(var(--speed) * -55vh * var(--hero-p, 0)));
   }
+
+  @media (max-width: 1024px) {
+    .hero-motto {
+      font-size: 56px;
+      letter-spacing: -2px;
+    }
+
+    .hero-footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-stage {
+      padding: 96px 12px 48px;
+    }
+
+    .hero-wall {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    /* motto takes its own row on top; the 35 faces fill 7×5 below */
+    .hero-motto-cell {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      padding: 24px 0 32px;
+    }
+
+    .hero-motto {
+      font-size: 44px;
+      letter-spacing: -1.5px;
+      text-align: center;
+    }
+
+    .hero-face-number {
+      bottom: 2px;
+      left: 4px;
+      font-size: 9px;
+    }
+
+    /* row-based parallax would make faces overlap the motto in this layout */
+    .hero-label,
+    .hero-cell,
+    .hero-motto-cell {
+      transform: none;
+    }
+
+    .hero-action {
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+  }
 </style>

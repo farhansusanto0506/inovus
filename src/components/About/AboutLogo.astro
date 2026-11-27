@@ -346,4 +346,33 @@ const logoMeanings = [
     font-size: 14px;
     line-height: 1.6;
   }
+
+  @media (max-width: 1024px) {
+    .about-logo-body {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .about-logo {
+      padding: 48px 12px 56px;
+    }
+
+    .about-logo-body {
+      margin-top: 40px;
+    }
+
+    .about-logo-item {
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      padding: 20px 0;
+    }
+
+    .about-logo-mark {
+      width: 48px;
+      height: 48px;
+      padding: 8px;
+    }
+  }
 </style>

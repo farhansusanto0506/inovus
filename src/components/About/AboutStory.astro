@@ -223,4 +223,37 @@ const values = [
     line-height: 1.6;
     color: var(--text-muted);
   }
+
+  @media (max-width: 1024px) {
+    .about-story-intro {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .about-story {
+      padding: 48px 12px 12px;
+    }
+
+    .about-story-values {
+      grid-template-columns: 1fr;
+      margin: 48px -12px 0;
+    }
+
+    .about-story-value {
+      padding: 24px 12px;
+    }
+
+    .about-story-value + .about-story-value {
+      background-image: repeating-linear-gradient(
+        to right,
+        var(--frame) 0px,
+        var(--frame) 20px,
+        transparent 20px,
+        transparent 32px
+      );
+      background-size: 100% 1px;
+    }
+  }
 </style>

@@ -90,4 +90,17 @@
     outline: 2px solid var(--primary);
     outline-offset: 4px;
   }
+
+  @media (max-width: 1024px) {
+    .about-preview {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .about-preview {
+      padding: 48px 12px 56px;
+    }
+  }
 </style>

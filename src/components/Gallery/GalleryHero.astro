@@ -84,4 +84,17 @@ const photoCount = moments.reduce((total, moment) => total + moment.photos.lengt
     font-size: 14px;
     font-weight: 500;
   }
+
+  @media (max-width: 1024px) {
+    .gallery-hero-main {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .gallery-hero {
+      padding: 112px 12px 48px;
+    }
+  }
 </style>

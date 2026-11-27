@@ -141,4 +141,17 @@ import { members } from "../../data/members";
     font-size: 16px;
     line-height: 1.6;
   }
+
+  @media (max-width: 1024px) {
+    .member-hero-main {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .member-hero {
+      padding: 112px 12px 48px;
+    }
+  }
 </style>

@@ -56,4 +56,23 @@ import homePreview from "../../assets/indexPreview/previewIndex.jpg";
     transform: scale(calc(1.8 - 0.8 * var(--reveal, 1)));
     transform-origin: center 33.5%;
   }
+
+  @media (max-width: 1024px) {
+    /* follow the photo's own ratio so nobody in the class photo gets cropped out */
+    .class-photo-frame {
+      height: auto;
+      aspect-ratio: 6720 / 3776;
+      margin: 0 -32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .class-photo {
+      padding: 0 12px 56px;
+    }
+
+    .class-photo-frame {
+      margin: 0 -12px;
+    }
+  }
 </style>

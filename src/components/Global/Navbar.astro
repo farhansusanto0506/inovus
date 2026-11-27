@@ -17,7 +17,17 @@ const pathName = Astro.url.pathname;
   <a href="/" class="nav-logo">
     <Image src={logoInovus} alt="Inovus" height={32} />
   </a>
-  <ul>
+  <button
+    class="nav-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="nav-links"
+    aria-label="Buka menu"
+  >
+    <span></span>
+    <span></span>
+  </button>
+  <ul id="nav-links">
     {
       navLinks.map((link) => {
         const isActive =
@@ -40,6 +50,25 @@ const pathName = Astro.url.pathname;
     }
   </ul>
 </nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('nav[aria-label="Navigasi utama"]');
+  const toggle = nav?.querySelector<HTMLButtonElement>(".nav-toggle");
+
+  const setOpen = (open: boolean) => {
+    nav?.classList.toggle("is-open", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    toggle?.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  };
+
+  toggle?.addEventListener("click", () => setOpen(!nav?.classList.contains("is-open")));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav?.classList.contains("is-open")) {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+</script>
 
 <style>
   nav {
@@ -116,8 +145,101 @@ const pathName = Astro.url.pathname;
     font-weight: 500;
   }
 
-  nav a:focus-visible {
+  nav a:focus-visible,
+  .nav-toggle:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  @media (max-width: 1024px) {
+    nav {
+      padding: 0 80px;
+    }
+
+    nav::before {
+      left: 42px;
+    }
+
+    nav::after {
+      right: 42px;
+    }
+
+    ul {
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    nav {
+      height: 64px;
+      padding: 0 28px;
+    }
+
+    nav::before {
+      left: 10px;
+    }
+
+    nav::after {
+      right: 10px;
+    }
+
+    .nav-logo img {
+      height: 28px;
+    }
+
+    .nav-toggle {
+      display: grid;
+      place-content: center;
+      gap: 6px;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background-color: var(--text);
+      transition: transform 200ms ease;
+    }
+
+    .is-open .nav-toggle span:first-child {
+      transform: translateY(4px) rotate(45deg);
+    }
+
+    .is-open .nav-toggle span:last-child {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+
+    ul {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px 28px 24px;
+      background-color: var(--background);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .is-open ul {
+      display: flex;
+    }
+
+    ul a {
+      display: block;
+      padding: 14px 0;
+      font-size: 18px;
+    }
   }
 </style>

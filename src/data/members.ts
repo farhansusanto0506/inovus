@@ -39,7 +39,7 @@ export const members: Member[] = [
   { number: 3, nickname: "Ardi", name: "Fan Ardiyansyah", birthDate: "2007-09-05", instagram: "f.ardi00", photo: photo("fan") },
   { number: 4, nickname: "Andien", name: "Fandina Amira Kartika Dewi", birthDate: "2007-04-09", instagram: "mirrartika", photo: photo("fandina") },
   { number: 5, nickname: "Farel", name: "Farel Sang Putra Perdhana", birthDate: "2007-05-23", instagram: "farelsang_putra", photo: photo("farel") },
-  { number: 6, nickname: "Farhan", name: "Farhan Yuval Susanto", birthDate: "2006-05-11", instagram: "farhanyuval", photo: photo("farhna") },
+  { number: 6, nickname: "Farhan", name: "Farhan Yuval Susanto", birthDate: "2006-05-11", instagram: "farhanyuval",quote: "Hi", photo: photo("farhna") },
   { number: 7, nickname: "Zaya", name: "Fatimatuzzahrah", birthDate: "2007-03-11", instagram: "fatimatuzzahrahaq_", role: "Wakil Ketua", photo: photo("zaya") },
   { number: 8, nickname: "Eka", name: "Faujiah Eka Nuraini", birthDate: "2007-06-18", instagram: "flvdyo", photo: photo("eka") },
   { number: 9, nickname: "Yayan", name: "Ferly Rudian Saputra", birthDate: "2007-04-30", instagram: "iiiaannaaiii", photo: photo("ferly") },

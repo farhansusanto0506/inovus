@@ -190,4 +190,31 @@ const samples = [
     color: var(--text-muted);
     font-size: 13px;
   }
+
+  @media (max-width: 1024px) {
+    .moment {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .moments {
+      padding: 48px 12px 56px;
+    }
+
+    .moment-photos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* span 4 would add implicit columns on a 2-column grid */
+    .moment-photo:nth-child(6n + 5):last-child {
+      grid-column: 1 / -1;
+    }
+
+    .moment-info h2 {
+      font-size: 26px;
+    }
+  }
 </style>

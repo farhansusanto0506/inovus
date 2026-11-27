@@ -761,4 +761,59 @@ for (let slot = 0; nextMember < members.length || pauses.has(slot); slot++) {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
+
+  @media (max-width: 1024px) {
+    .members-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .members {
+      padding: 48px 12px 56px;
+    }
+
+    .members-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 12px;
+      margin-top: 32px;
+    }
+
+    .member-info {
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+    }
+
+    .member-info h3 {
+      font-size: 22px;
+    }
+
+    .member-role {
+      font-size: 11px;
+    }
+
+    .member-details {
+      margin-top: 12px;
+    }
+
+    .member-name,
+    .member-instagram {
+      overflow-wrap: anywhere;
+    }
+
+    .pause-card {
+      padding: 14px;
+    }
+
+    .pause-word {
+      font-size: 28px;
+    }
+
+    .pause-arrow {
+      top: 8px;
+      right: 12px;
+      font-size: 28px;
+    }
+  }
 </style>
