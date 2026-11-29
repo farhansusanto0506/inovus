@@ -1,0 +1,250 @@
+<dialog class="lightbox" aria-label="Foto momen" data-lenis-prevent>
+  <div class="lightbox-bar">
+    <p class="lightbox-title"></p>
+    <p class="lightbox-count" aria-live="polite"></p>
+    <button class="lightbox-close" type="button" aria-label="Tutup foto">×</button>
+  </div>
+
+  <div class="lightbox-track"></div>
+
+  <button class="lightbox-step lightbox-prev" type="button" data-step="-1" aria-label="Foto sebelumnya">←</button>
+  <button class="lightbox-step lightbox-next" type="button" data-step="1" aria-label="Foto berikutnya">→</button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(".lightbox");
+
+  if (dialog) {
+    const track = dialog.querySelector<HTMLElement>(".lightbox-track")!;
+    const title = dialog.querySelector<HTMLElement>(".lightbox-title")!;
+    const count = dialog.querySelector<HTMLElement>(".lightbox-count")!;
+    const prev = dialog.querySelector<HTMLButtonElement>(".lightbox-prev")!;
+    const next = dialog.querySelector<HTMLButtonElement>(".lightbox-next")!;
+    const root = document.documentElement;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let total = 0;
+    let opener: HTMLElement | null = null;
+
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+
+    const update = () => {
+      const index = current();
+      count.textContent = `${index + 1} / ${total}`;
+      prev.disabled = index === 0;
+      next.disabled = index === total - 1;
+    };
+
+    const step = (direction: number) => {
+      track.scrollBy({
+        left: direction * track.clientWidth,
+        behavior: reduceMotion.matches ? "auto" : "smooth",
+      });
+    };
+
+    const open = (button: HTMLElement) => {
+      const moment = button.closest(".moment")!;
+      const images = [...moment.querySelectorAll<HTMLImageElement>(".moment-photo img")];
+
+      track.replaceChildren(
+        ...images.map((image) => {
+          const slide = document.createElement("figure");
+          slide.className = "lightbox-slide";
+          const large = document.createElement("img");
+          large.src = image.currentSrc || image.src;
+          large.alt = image.alt;
+          slide.append(large);
+          return slide;
+        }),
+      );
+
+      total = images.length;
+      title.textContent = moment.querySelector("h2")?.textContent ?? "";
+      opener = button;
+      root.classList.add("lightbox-open");
+      dialog.showModal();
+      track.scrollLeft = Number(button.dataset.lightbox) * track.clientWidth;
+      update();
+    };
+
+    document.querySelectorAll<HTMLElement>("[data-lightbox]").forEach((button) => {
+      button.addEventListener("click", () => open(button));
+    });
+
+    track.addEventListener("scroll", update, { passive: true });
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    dialog.querySelector(".lightbox-close")!.addEventListener("click", () => dialog.close());
+
+    // tapping the dark area around a photo closes, tapping the photo itself does not
+    track.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).classList.contains("lightbox-slide")) dialog.close();
+    });
+
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") step(1);
+      if (event.key === "ArrowLeft") step(-1);
+    });
+
+    dialog.addEventListener("close", () => {
+      root.classList.remove("lightbox-open");
+      track.replaceChildren();
+      opener?.focus();
+    });
+  }
+</script>
+
+<style>
+  :global(html.lightbox-open) {
+    overflow: hidden;
+  }
+
+  .lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+    background-color: color-mix(in oklch, var(--text) 94%, transparent);
+    color: var(--surface);
+  }
+
+  .lightbox[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    animation: lightbox-in 250ms ease;
+  }
+
+  .lightbox::backdrop {
+    background: transparent;
+  }
+
+  @keyframes lightbox-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .lightbox-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+  }
+
+  .lightbox-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lightbox-count {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .lightbox-close,
+  .lightbox-step {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color 200ms ease,
+      opacity 200ms ease;
+  }
+
+  .lightbox-close {
+    font-size: 28px;
+  }
+
+  .lightbox-close:hover,
+  .lightbox-step:not(:disabled):hover {
+    background-color: var(--accent);
+  }
+
+  .lightbox-close:focus-visible,
+  .lightbox-step:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .lightbox-step {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox-step:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  .lightbox-prev {
+    left: 16px;
+  }
+
+  .lightbox-next {
+    right: 16px;
+  }
+
+  .lightbox-track {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .lightbox-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lightbox-track :global(.lightbox-slide) {
+    display: grid;
+    flex: 0 0 100%;
+    place-items: center;
+    margin: 0;
+    padding: 0 80px 32px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .lightbox-track :global(img) {
+    max-width: 100%;
+    max-height: calc(100dvh - 120px);
+    border-radius: var(--radius-pillar-small);
+    object-fit: contain;
+  }
+
+  /* phones swipe instead, so the arrows would only cover the photo */
+  @media (max-width: 640px) {
+    .lightbox-bar {
+      padding: 12px 12px 12px 16px;
+    }
+
+    .lightbox-step {
+      display: none;
+    }
+
+    .lightbox-track :global(.lightbox-slide) {
+      padding: 0 12px 24px;
+    }
+  }
+</style>

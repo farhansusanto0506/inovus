@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 
 import { moments, formatMomentDate } from "../../data/moments";
+import GalleryLightbox from "./GalleryLightbox.astro";
 
 const isSample = moments.length === 0;
 
@@ -21,58 +22,67 @@ const samples = [
   }
 
   <ol class="moments-list">
+    {isSample &&
+      samples.map((sample) => (
+        <li class="moment">
+          <div class="moment-info" data-reveal>
+            <p class="moment-date">Tanggal menyusul</p>
+            <h2>Nama momen</h2>
+            <p class="moment-description">
+              Satu atau dua kalimat tentang apa yang terjadi di momen ini.
+            </p>
+          </div>
+
+          <div class="moment-photos" data-reveal-stagger="80" data-reveal-offset="150">
+            {Array.from({ length: sample.photoCount }, () => (
+              <div class="moment-photo moment-photo-pending" data-reveal>
+                Foto menyusul
+              </div>
+            ))}
+          </div>
+        </li>
+      ))}
     {
-      isSample
-        ? samples.map((sample) => (
-            <li class="moment">
-              <div class="moment-info" data-reveal>
-                <p class="moment-date">Tanggal menyusul</p>
-                <h2>Nama momen</h2>
-                <p class="moment-description">
-                  Satu atau dua kalimat tentang apa yang terjadi di momen ini.
-                </p>
-              </div>
+      moments.map((moment) => (
+        <li class="moment">
+          <div class="moment-info" data-reveal>
+            {moment.date && (
+              <p class="moment-date">{formatMomentDate(moment.date)}</p>
+            )}
+            <h2>{moment.title}</h2>
+            {moment.description && (
+              <p class="moment-description">{moment.description}</p>
+            )}
+            <p class="moment-count">{moment.photos.length} foto</p>
+          </div>
 
-              <div class="moment-photos" data-reveal-stagger="80" data-reveal-offset="150">
-                {Array.from({ length: sample.photoCount }, () => (
-                  <div class="moment-photo moment-photo-pending" data-reveal>
-                    Foto menyusul
-                  </div>
-                ))}
+          <div class="moment-photos" data-reveal-stagger="80" data-reveal-offset="150">
+            {moment.photos.map((photo, index) => (
+              <div class="moment-photo" data-reveal>
+                <button
+                  class="moment-photo-open"
+                  type="button"
+                  data-lightbox={index}
+                  aria-label={`Perbesar foto ${index + 1} dari ${moment.photos.length}`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={1200}
+                    class="parallax-photo"
+                    loading="lazy"
+                  />
+                </button>
               </div>
-            </li>
-          ))
-        : moments.map((moment) => (
-            <li class="moment">
-              <div class="moment-info" data-reveal>
-                {moment.date && (
-                  <p class="moment-date">{formatMomentDate(moment.date)}</p>
-                )}
-                <h2>{moment.title}</h2>
-                {moment.description && (
-                  <p class="moment-description">{moment.description}</p>
-                )}
-                <p class="moment-count">{moment.photos.length} foto</p>
-              </div>
-
-              <div class="moment-photos" data-reveal-stagger="80" data-reveal-offset="150">
-                {moment.photos.map((photo) => (
-                  <div class="moment-photo" data-reveal>
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      width={1200}
-                      class="parallax-photo"
-                      loading="lazy"
-                    />
-                  </div>
-                ))}
-              </div>
-            </li>
-          ))
+            ))}
+          </div>
+        </li>
+      ))
     }
   </ol>
 </section>
+
+<GalleryLightbox />
 
 <style>
   .moments {
@@ -189,6 +199,21 @@ const samples = [
     place-items: center;
     color: var(--text-muted);
     font-size: 13px;
+  }
+
+  .moment-photo-open {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  .moment-photo-open:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
   }
 
   @media (max-width: 1024px) {
