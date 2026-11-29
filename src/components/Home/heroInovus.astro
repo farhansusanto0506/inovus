@@ -73,6 +73,10 @@ const drift = (index: number) => {
   <div class="hero-stage">
   <p class="hero-label">
     PTI-B <span aria-hidden="true">/</span> ANGKATAN 2025
+    <a class="hero-birthday" href="/member" hidden>
+      <i class="hero-birthday-dot" aria-hidden="true"></i>
+      <b class="hero-birthday-text"></b>
+    </a>
   </p>
 
   <div class="hero-wall">
@@ -91,6 +95,8 @@ const drift = (index: number) => {
           style={`--i: ${index}`}
           href={`/member#absen-${pad(member.number)}`}
           aria-label={`${member.nickname}, nomor absen ${member.number}`}
+          data-nickname={member.nickname}
+          data-birth={member.birthDate}
         >
           {member.photo ? (
             <Image
@@ -128,7 +134,135 @@ const drift = (index: number) => {
   </div>
 </section>
 
+<script>
+  // Runs in the browser because the site is static: a build-time check would only fire on build day.
+  const today = new Date();
+  const pad = (value: number) => String(value).padStart(2, "0");
+  let monthDay = `${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+  // dev only: /?tanggal=05-03 (DD-MM) previews the birthday look; stripped from production builds
+  if (import.meta.env.DEV) {
+    const preview = new URLSearchParams(location.search).get("tanggal")?.match(/^(\d{2})-(\d{2})$/);
+    if (preview) monthDay = `${preview[2]}-${preview[1]}`;
+  }
+
+  const year = today.getFullYear();
+  const isLeapYear = new Date(year, 1, 29).getDate() === 29;
+  // 29 Feb birthdays are celebrated on 28 Feb in non-leap years
+  const isBirthday = (birth: string) =>
+    birth.slice(5) === monthDay || (!isLeapYear && monthDay === "02-28" && birth.endsWith("-02-29"));
+
+  const faces = [...document.querySelectorAll<HTMLAnchorElement>(".hero-face[data-birth]")].filter(
+    (face) => isBirthday(face.dataset.birth!),
+  );
+
+  if (faces.length) {
+    const names = faces.map((face) => face.dataset.nickname!);
+    const nameList =
+      names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} dan ${names.at(-1)}`;
+    const age = year - Number(faces[0].dataset.birth!.slice(0, 4));
+
+    for (const face of faces) {
+      face.classList.add("is-birthday");
+      face.setAttribute("aria-label", `${face.getAttribute("aria-label")}, ulang tahun hari ini`);
+    }
+
+    const note = document.querySelector<HTMLAnchorElement>(".hero-birthday")!;
+    note.href = faces[0].href;
+    note.querySelector(".hero-birthday-text")!.textContent =
+      names.length === 1
+        ? `Hari ini ${nameList} ulang tahun ke-${age}`
+        : `Hari ini ${nameList} ulang tahun`;
+    note.hidden = false;
+  }
+</script>
+
 <style>
+  .hero-birthday {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    color: var(--text);
+    text-transform: uppercase;
+    transition: color 250ms ease;
+  }
+
+  .hero-birthday[hidden] {
+    display: none;
+  }
+
+  .hero-birthday:hover,
+  .hero-birthday:focus-visible {
+    color: var(--accent);
+  }
+
+  .hero-birthday:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .hero-birthday-text {
+    font-weight: 500;
+  }
+
+  .hero-birthday-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    animation: birthday-pulse 1600ms ease-in-out infinite;
+  }
+
+  @keyframes birthday-pulse {
+    50% {
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent);
+    }
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+  }
+
+  /* birthday face drops the blue duotone and shows in full colour with an orange frame */
+  .hero-face.is-birthday {
+    background-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .hero-face.is-birthday .hero-face-image {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+
+  .hero-face.is-birthday .hero-face-number,
+  .hero-face.is-birthday:hover .hero-face-number {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: var(--text);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-birthday-dot {
+      animation: none;
+    }
+  }
+
+  /* the note drops to its own line on phones instead of overflowing the label */
+  .hero-label {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .hero-birthday {
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+  }
+
   .hero-stage {
     padding: 128px 32px 80px;
   }

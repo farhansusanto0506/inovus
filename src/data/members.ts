@@ -58,7 +58,7 @@ export const members: Member[] = [
   { number: 22, nickname: "Ifa", name: "Ma'rifatu Leyla Nabila", birthDate: "2006-08-14", instagram: "im_lilula", photo: photo("ifa") },
   { number: 23, nickname: "Faza", name: "M. Faza Musyaffa Al Azizi", birthDate: "2006-06-10", instagram: "faza.m.a19_", photo: photo("faza") },
   { number: 24, nickname: "Amin", name: "Mochamad Amin Royandi", birthDate: "2005-04-04", instagram: "r.royandii", photo: photo("amin") },
-  { number: 25, nickname: "Rasha", name: "Mochamad Rasha Dwi Saputra", instagram: "m_rshaaa", role: "Ketua Kelas", photo: photo("rasha") },
+  { number: 25, nickname: "Rasha", name: "Mochamad Rasha Dwi Saputra", birthDate: "2007-05-27", instagram: "m_rshaaa", role: "Ketua Kelas", photo: photo("rasha") },
   { number: 26, nickname: "Jhendy", name: "Mochammad Jhendy Al Fajary", birthDate: "2007-01-26", instagram: "onlyjenreall", photo: photo("jhendy") },
   { number: 27, nickname: "Rezi", name: "Mochammad Maftuh Rezei", birthDate: "2006-12-12", instagram: "mochammadmaftuhrezei", photo: photo("kokoh") },
   { number: 28, nickname: "Thoriq", name: "Moch Thoriqul Firdaus", birthDate: "2007-02-21", instagram: "moch.thoriqul", photo: photo("thoriq") },
